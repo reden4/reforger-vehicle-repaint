@@ -15,6 +15,17 @@ GenericEntity : "{F4B7F1D4D3ADE456}Prefabs/Structures/Signs/Military/Sign_Vehicl
   }
   REDEN_RepaintStationComponent "{6A07374C9978C85B}" {
   }
+  SCR_CampaignBuildingCompositionComponent "{6A0D5D942D2B2DE5}" {
+   m_AudioSourceConfigurationSpawn SCR_AudioSourceConfiguration "{6A0D5D942F7D05E4}" {
+    m_sSoundProject "{F76981ECA6DC2674}Sounds/Editor/BaseBuilding/Editor_BaseBuilding.acp"
+    m_sSoundEventName "SOUND_BUILD_VEHICLE_DEPOT"
+   }
+   m_AudioSourceConfigurationDespawn SCR_AudioSourceConfiguration "{6A0D5D941CA7DAEA}" {
+    m_sSoundProject "{F76981ECA6DC2674}Sounds/Editor/BaseBuilding/Editor_BaseBuilding.acp"
+    m_sSoundEventName "SOUND_DESTROY_GENERIC"
+    m_eFlags 5
+   }
+  }
   SCR_EditableEntityComponent "{5A2073F0C2F3A31A}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
    m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
     Name "Vehicle Repaint Station"
@@ -25,6 +36,20 @@ GenericEntity : "{F4B7F1D4D3ADE456}Prefabs/Structures/Signs/Military/Sign_Vehicl
     }
     m_aAutoLabels {
      THEME_MILITARY THEME_SIGNS ENTITYTYPE_OBJECT SIZE_S
+    }
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{6A0D5D96C9EE475B}" {
+      m_BudgetType CAMPAIGN
+      m_Value 250
+     }
+    }
+    m_EntityChildrenBudgetCost {
+     SCR_EntityBudgetValue "{6A0D5D96C4C01CC9}" {
+      m_Value 1
+     }
+     SCR_EntityBudgetValue "{6A0D5D973D1C44EA}" {
+      m_Value 1
+     }
     }
    }
   }
@@ -40,6 +65,30 @@ GenericEntity : "{F4B7F1D4D3ADE456}Prefabs/Structures/Signs/Military/Sign_Vehicl
      m_vScale 1 1 1
      m_vPosition 0 0 0
      m_vAngles 0 0 0
+    }
+   }
+  }
+  ActionsManagerComponent "{6A0D5D94616BBEF8}" {
+   ActionContexts {
+    UserActionContext "{6A0D5D94635E9D4E}" {
+     ContextName "Disassembly"
+     Position PointInfo "{6A0D5D945A0DB944}" {
+      Offset 0 0.5 0
+     }
+     Radius 10
+    }
+   }
+   additionalActions {
+    SCR_CampaignBuildingDisassemblyUserAction "{6A0D5D94488F39D4}" {
+     ParentContextList {
+      "Disassembly"
+     }
+     UIInfo UIInfo "{6A0D5D963EE31246}" {
+      Name "#AR-UserAction_Disassemble"
+      Description "#AR-UserAction_DisassembleItem"
+     }
+     VisibilityRange 10
+     Duration 10
     }
    }
   }
