@@ -49,6 +49,6 @@ To make the vehicle filterable by the "Repaint Enabled" Trait in the Game Master
 <img width="2256" height="1232" alt="image" src="https://github.com/user-attachments/assets/5e46a9f6-6c06-4766-9027-5238ffb35d23" />
 
 Add an action to the vehicle, to make the "Repaint Vehicle" context option available:
-Find the vehicle's `ActionManagerComponent`. Add a `REDEN_VehicleVariantUserAction` item to `Additional Actions`. Add an item to `Parent Context List`; this will be where you want the context action to appear. The vehicles in this mod have usually been set to `hood_front`.
+Find the vehicle's `ActionsManagerComponent`. Add a `REDEN_VehicleVariantUserAction` item to `Additional Actions`. Add an item to `Parent Context List`; this will be where you want the context action to appear. The vehicles in this mod have usually been set to `hood_front`.
 Untick `Loop Action`. Set `Shown in Vehicle State` to `NOT_IN_VEHICLE`. Untick `Same Vehicle Only`.
 <img width="2357" height="1279" alt="image" src="https://github.com/user-attachments/assets/178f18ab-50f0-4eae-b7a3-fe9d4737d1b0" />
