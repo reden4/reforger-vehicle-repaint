@@ -1,0 +1,93 @@
+GenericEntity : "{84096D6282AB86E0}Prefabs/Structures/Signs/Military/Sign_VehicleRepair_USSR_01.et" {
+ ID "50D67C36F4200F97"
+ components {
+  MeshObject "{54969A6AAAADA251}" {
+   Materials {
+    MaterialAssignClass "{567878E301156A02}" {
+     SourceMaterial "SignRectangle_01_75x45_double"
+     AssignedMaterial "{FCC1D3ADF52B7AAC}Assets/Structures/Signs/Military/Data/Sign_VehicleRepaint_USSR_01.emat"
+    }
+    MaterialAssignClass "{567878E301156A3D}" {
+     SourceMaterial "SignRectangle_01_75x45_double_MLOD"
+     AssignedMaterial "{6456E73BF91356CB}Assets/Structures/Signs/Military/Data/Sign_VehicleRepaint_USSR_01_MLOD.emat"
+    }
+   }
+  }
+  REDEN_RepaintStationComponent "{6A0D5D9878B9B23D}" {
+  }
+  SCR_CampaignBuildingCompositionComponent "{6A0D5D987F7CB55F}" {
+   m_AudioSourceConfigurationSpawn SCR_AudioSourceConfiguration "{6A0D5D987740F231}" {
+    m_sSoundProject "{F76981ECA6DC2674}Sounds/Editor/BaseBuilding/Editor_BaseBuilding.acp"
+    m_sSoundEventName "SOUND_BUILD_VEHICLE_DEPOT"
+   }
+   m_AudioSourceConfigurationDespawn SCR_AudioSourceConfiguration "{6A0D5D986E80BE39}" {
+    m_sSoundProject "{F76981ECA6DC2674}Sounds/Editor/BaseBuilding/Editor_BaseBuilding.acp"
+    m_sSoundEventName "SOUND_DESTROY_GENERIC"
+    m_eFlags 5
+   }
+  }
+  SCR_EditableEntityComponent "{5A2073F0C2E981CE}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Vehicle Repaint Station (USSR)"
+    m_Image "{C8D549D31E4187F9}UI/Textures/EditorPreviews/Auto/Structures/Signs/Military/E_Sign_VehicleRepair_USSR_01.edds"
+    m_sFaction "USSR"
+    m_aAuthoredLabels {
+     FACTION_USSR REPAINT_ENABLED
+    }
+    m_aAutoLabels {
+     THEME_MILITARY THEME_SIGNS ENTITYTYPE_OBJECT SIZE_S
+    }
+    m_EntityBudgetCost {
+     SCR_EntityBudgetValue "{6A0D5D99768AB35C}" {
+      m_BudgetType CAMPAIGN
+      m_Value 250
+     }
+    }
+    m_EntityChildrenBudgetCost {
+     SCR_EntityBudgetValue "{6A0D5D996FACABEB}" {
+      m_Value 1
+     }
+     SCR_EntityBudgetValue "{6A0D5D996363247B}" {
+      m_Value 1
+     }
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5A2073F0C2E96292}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{6A0D5D90EFA24834}" {
+     m_iParentID -1
+     m_Mesh "{A5B43FE12B863CFB}Assets/Structures/Signs/Military/SignRectangle_01_75x45_double.xob"
+     m_Flags HORIZONTAL
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+  ActionsManagerComponent "{6A0D5D98BA77AD35}" {
+   ActionContexts {
+    UserActionContext "{6A0D5D98BDDD7795}" {
+     ContextName "Disassembly"
+     Position PointInfo "{6A0D5D98A24CC0BE}" {
+      Offset 0 0.5 0
+     }
+     Radius 10
+    }
+   }
+   additionalActions {
+    SCR_CampaignBuildingDisassemblyUserAction "{6A0D5D988691B439}" {
+     UIInfo UIInfo "{6A0D5D98F069DE4C}" {
+      Name "#AR-UserAction_Disassemble"
+      Description "#AR-UserAction_DisassembleItem"
+     }
+     VisibilityRange 10
+     Duration 10
+    }
+   }
+  }
+ }
+}
