@@ -1,0 +1,59 @@
+Vehicle : "{4AE9D080927D3CB9}Prefabs/Vehicles/Wheeled/S1203/S1203_base.et" {
+ ID "0000000000000001"
+ components {
+  REDEN_VehicleVariantComponent "{6A0B0BE6869B106F}" {
+   m_sVehicleName "S1203 (Cargo)"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0B0BE6FF5A20FF}" {
+     m_sResourceName "{D2BCF98E80CF634C}Prefabs/Vehicles/Wheeled/S1203/S1203_cargo_beige.et"
+     m_sDisplayName "Beige"
+     m_Image "{A2F3D9AEA296CFFD}UI/Textures/EditorPreviews/Vehicles/Wheeled/S1203/S1203_beige.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE6ED0097E7}" {
+     m_sResourceName "{6AF3A89263D26CD8}Prefabs/Vehicles/Wheeled/S1203/S1203_cargo_blue.et"
+     m_sDisplayName "Blue"
+     m_Image "{6B95BFDE5588CB29}UI/Textures/EditorPreviews/Vehicles/Wheeled/S1203/S1203_blue.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE6E42FA032}" {
+     m_sResourceName "{2A66E3B8B0C61D87}Prefabs/Vehicles/Wheeled/S1203/S1203_cargo_brown.et"
+     m_sDisplayName "Brown"
+     m_Image "{142C3850F312AF58}UI/Textures/EditorPreviews/Vehicles/Wheeled/S1203/S1203_brown.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE6DD44AB59}" {
+     m_sResourceName "{6E485048122CEEEE}Prefabs/Vehicles/Wheeled/S1203/S1203_cargo_red.et"
+     m_sDisplayName "Red"
+     m_Image "{2D2FB86BAE7FF2F4}UI/Textures/EditorPreviews/Vehicles/Wheeled/S1203/S1203_red.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE6D50FE138}" {
+     m_sResourceName "{E5F73B9D4CEB94E4}Prefabs/Vehicles/Wheeled/S1203/S1203_cargo_white.et"
+     m_sDisplayName "White"
+     m_Image "{0F1617D62851D0D8}UI/Textures/EditorPreviews/Vehicles/Wheeled/S1203/S1203_white.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE6C94AD919}" {
+     m_sResourceName "{E3AD3E9E60F2E061}Prefabs/Vehicles/Wheeled/S1203/S1203_cargo_yellow.et"
+     m_sDisplayName "Yellow"
+     m_Image "{5CF42D2AD914BFBA}UI/Textures/EditorPreviews/Vehicles/Wheeled/S1203/S1203_yellow.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A0B0BE5294F966F}" {
+     ParentContextList {
+      "hood_repair"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}

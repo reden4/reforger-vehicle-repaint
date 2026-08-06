@@ -1,0 +1,39 @@
+Vehicle : "{B6B8C164FD6377EA}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_base.et" {
+ ID "57DA6675519A417B"
+ components {
+  REDEN_VehicleVariantComponent "{6A0B0BE2CDA877B5}" {
+   m_sVehicleName "Mi-8MT"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0B0BE190CDAF50}" {
+     m_sResourceName "{AB9ED3A33EE1B630}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_civ_blue.et"
+     m_sDisplayName "Blue"
+     m_Image "{2A7A6D6EBEB3DD8D}UI/Textures/EditorPreviews/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_civ_blue.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE1F57253F8}" {
+     m_sResourceName "{8175FCADFA2FB904}Prefabs/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_civ_red.et"
+     m_sDisplayName "Red"
+     m_Image "{C79955A0696D0508}UI/Textures/EditorPreviews/Vehicles/Helicopters/Mi8MT/Mi8MT_unarmed_civ_red.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A070EB5FCD491D9}" {
+     ParentContextList {
+      "heli_repair_point"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}

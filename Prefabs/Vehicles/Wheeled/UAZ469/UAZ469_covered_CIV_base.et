@@ -1,0 +1,69 @@
+Vehicle : "{99F1610551D54D17}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_base.et" {
+ ID "0000000000000001"
+ components {
+  REDEN_VehicleVariantComponent "{6A0B6521181BB5F6}" {
+   m_sVehicleName "UAZ-469 (Covered)"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0B65210223A5F7}" {
+     m_sResourceName "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_blue.et"
+     m_sDisplayName "Blue"
+     m_Image "{1003BE996DAF0FB3}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_blue.edds"
+    }
+    REDEN_VariantEntry "{6A0B65216DF0B57B}" {
+     m_sResourceName "{D7C51A961BF675B2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_brown.et"
+     m_sDisplayName "Brown"
+     m_Image "{A7181ACB6923184D}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_brown.edds"
+    }
+    REDEN_VariantEntry "{6A0B652163286E3E}" {
+     m_sResourceName "{B6D330E7E40FE7DD}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_forest.et"
+     m_sDisplayName "Forest"
+     m_Image "{C86581E9D501D178}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_forest.edds"
+    }
+    REDEN_VariantEntry "{6A0B6521596FC4F0}" {
+     m_sResourceName "{5070B3749C7782D8}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_JZD.et"
+     m_sDisplayName "JZD"
+     m_Image "{749C18D5B31EF9FC}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_JZD.edds"
+    }
+    REDEN_VariantEntry "{6A0B65215CE21A19}" {
+     m_sResourceName "{BDFB2377B6B4ABBB}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_PTS.et"
+     m_sDisplayName "PTS"
+     m_Image "{C79B91195F888109}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_PTS.edds"
+    }
+    REDEN_VariantEntry "{6A0B65215509D67B}" {
+     m_sResourceName "{A4D16A62B432451A}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_red.et"
+     m_sDisplayName "Red"
+     m_Image "{6E493A4AC057874A}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_red.edds"
+    }
+    REDEN_VariantEntry "{6A0B6521484FE10E}" {
+     m_sResourceName "{870EB660433857D3}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_teal.et"
+     m_sDisplayName "Teal"
+     m_Image "{2D8118A138B0B480}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_teal.edds"
+    }
+    REDEN_VariantEntry "{6A0B65214FE08143}" {
+     m_sResourceName "{B2CC137FE424B129}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_VAK.et"
+     m_sDisplayName "VAK"
+     m_Image "{2A162F287B0CDCDC}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_VAK.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A0B6521BB755B73}" {
+     ParentContextList {
+      "hood_front"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}

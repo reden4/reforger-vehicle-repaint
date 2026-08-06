@@ -1,0 +1,44 @@
+Vehicle : "{D9B91FAB817A6033}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered.et" {
+ ID "0000000000000001"
+ components {
+  REDEN_VehicleVariantComponent "{6A0B68302F01B3C1}" {
+   m_sVehicleName "Ural-4320 (Covered)"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0B68301F69EE18}" {
+     m_sResourceName "{F66EAD0D2016B6BA}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_blue.et"
+     m_sDisplayName "Blue"
+     m_Image "{21D2800E34FADF5A}UI/Textures/EditorPreviews/Vehicles/Wheeled/Ural4320/Civilian/Ural4320_transport_covered_CIV_blue.edds"
+    }
+    REDEN_VariantEntry "{6A0B683004F8E5DA}" {
+     m_sResourceName "{FB219B49A448A8EA}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_JZD.et"
+     m_sDisplayName "JZD"
+     m_Image "{BFD441E2473649FB}UI/Textures/EditorPreviews/Vehicles/Wheeled/Ural4320/Civilian/Ural4320_transport_covered_CIV_JZD.edds"
+    }
+    REDEN_VariantEntry "{6A0B6830727D459F}" {
+     m_sResourceName "{66241E0CEDFCEDFF}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_orange.et"
+     m_sDisplayName "Orange"
+     m_Image "{2F5D57A2E6FEB26D}UI/Textures/EditorPreviews/Vehicles/Wheeled/Ural4320/Civilian/Ural4320_transport_covered_CIV_orange.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A0B68305B4498A8}" {
+     ParentContextList {
+      "hood_front"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}
