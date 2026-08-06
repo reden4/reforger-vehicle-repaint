@@ -1,0 +1,5 @@
+MatPBRBasic {
+ Color 0.456 0.456 0.456 1
+ MetalnessScale 0
+ BCRMap "{BAD189278E318B0D}Assets/Structures/Signs/Military/Data/Sign_VehicleRepaint_US_01_BCR.edds"
+}

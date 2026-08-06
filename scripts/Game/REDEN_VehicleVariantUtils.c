@@ -1,0 +1,61 @@
+class REDEN_VehicleVariantUtils
+{
+	//------------------------------------------------------------------------------------------------
+	//! Occupant state is considered valid if vehicle has no occupants
+	static bool IsValidOccupantState(IEntity vehicle)
+	{
+		SCR_BaseCompartmentManagerComponent compartmentComp = SCR_BaseCompartmentManagerComponent.Cast(vehicle.FindComponent(SCR_BaseCompartmentManagerComponent));
+		if (!compartmentComp)
+			return false;
+
+		if (compartmentComp.GetOccupantCount() > 0)
+			return false;
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Inventory state is considered valid if vehicle has no items in the inventory
+	static bool IsValidInventoryState(IEntity vehicle)
+	{
+		SCR_VehicleInventoryStorageManagerComponent inventoryComp = SCR_VehicleInventoryStorageManagerComponent.Cast(vehicle.FindComponent(SCR_VehicleInventoryStorageManagerComponent));
+
+		if (!inventoryComp)
+			return false;
+
+		array<IEntity> inventoryItems = {};
+		inventoryComp.GetItems(inventoryItems);
+
+		if (inventoryItems.Count() > 0)
+			return false;
+
+		return true;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Checks if the vehicle is near a repaint station entity (an entity with REDEN_RepaintStationComponent)
+	static bool IsNearRepaintStation(IEntity vehicle)
+	{
+		vector pos = vehicle.GetOrigin();
+
+		// Query entities within 5 meters
+		return !GetGame().GetWorld().QueryEntitiesBySphere(
+			pos,
+			5.0,
+			QueryCallbackForFindingRepaintStation,
+			null,
+			EQueryEntitiesFlags.ALL
+		);
+	}
+
+	//------------------------------------------------------------------------------------------------
+	protected static bool QueryCallbackForFindingRepaintStation(IEntity entity)
+	{
+		if (entity.FindComponent(REDEN_RepaintStationComponent))
+		{
+			return false; // stop query early if we find the a repaint station
+		}
+
+		return true; // continue searching
+	}
+}

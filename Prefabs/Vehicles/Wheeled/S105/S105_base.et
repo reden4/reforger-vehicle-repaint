@@ -1,0 +1,79 @@
+Vehicle : "{1F9BB80C3EC3C891}Prefabs/Vehicles/Core/Wheeled_Car_Base.et" {
+ ID "0000000000000001"
+ components {
+  REDEN_VehicleVariantComponent "{6A0B0BE060B7DA00}" {
+   m_sVehicleName "S105"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0B0BE062644405}" {
+     m_sResourceName "{54C3CC22DEBD57BE}Prefabs/Vehicles/Wheeled/S105/S105_beige.et"
+     m_sDisplayName "Beige"
+     m_Image "{91DD65B4543CAFEC}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_beige.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE0488A3C9D}" {
+     m_sResourceName "{9C3269FB43F989A3}Prefabs/Vehicles/Wheeled/S105/S105_darkblue.et"
+     m_sDisplayName "Dark Blue"
+     m_Image "{13D2ED3923B6BFE5}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_darkblue.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE72A4E8393}" {
+     m_sResourceName "{A1CD41DFE0C93CAD}Prefabs/Vehicles/Wheeled/S105/S105_darkbrown.et"
+     m_sDisplayName "Dark Brown"
+     m_Image "{B15A98B98AAD15F8}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_darkbrown.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE71B666BD5}" {
+     m_sResourceName "{8000A0F649FB4B0D}Prefabs/Vehicles/Wheeled/S105/S105_darkred.et"
+     m_sDisplayName "Dark Red"
+     m_Image "{89244C4B335B7F13}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_darkred.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE7092D7048}" {
+     m_sResourceName "{AD80FB47D868C775}Prefabs/Vehicles/Wheeled/S105/S105_green.et"
+     m_sDisplayName "Green"
+     m_Image "{E50528A3E08A0E4F}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_green.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE70095A1E6}" {
+     m_sResourceName "{8EB38BBD860DA06E}Prefabs/Vehicles/Wheeled/S105/S105_lightblue.et"
+     m_sDisplayName "Light Blue"
+     m_Image "{DD4A605E2878A57F}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_lightblue.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE7693C2590}" {
+     m_sResourceName "{321016E0F9361A22}Prefabs/Vehicles/Wheeled/S105/S105_lightgreen.et"
+     m_sDisplayName "Light Green"
+     m_Image "{999BDD9677C8435B}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_lightgreen.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE759A99C24}" {
+     m_sResourceName "{85F0BD6AF0F42D6D}Prefabs/Vehicles/Wheeled/S105/S105_red.et"
+     m_sDisplayName "Red"
+     m_Image "{944A9017885778B9}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_red.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE750CD521A}" {
+     m_sResourceName "{63880E311299A016}Prefabs/Vehicles/Wheeled/S105/S105_white.et"
+     m_sDisplayName "White"
+     m_Image "{3C38ABCCDEFBB0C9}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_white.edds"
+    }
+    REDEN_VariantEntry "{6A0B0BE74D06B245}" {
+     m_sResourceName "{A6B0D2923262E755}Prefabs/Vehicles/Wheeled/S105/S105_yellow.et"
+     m_sDisplayName "Yellow"
+     m_Image "{1F1E9CE038687B3E}UI/Textures/EditorPreviews/Vehicles/Wheeled/S105/S105_yellow.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A0B0BE66E719726}" {
+     ParentContextList {
+      "hood_front"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}

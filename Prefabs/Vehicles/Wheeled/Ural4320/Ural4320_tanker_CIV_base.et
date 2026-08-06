@@ -1,0 +1,39 @@
+Vehicle : "{4C81D7ED8F8C0D87}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker.et" {
+ ID "0000000000000001"
+ components {
+  REDEN_VehicleVariantComponent "{6A0B675821C00CA4}" {
+   m_sVehicleName "Ural-4320 (Tanker)"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0B67581B35BBF3}" {
+     m_sResourceName "{4A59DAEFE645E8A0}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_orange.et"
+     m_sDisplayName "Orange"
+     m_Image "{9DE60C460B75DDE6}UI/Textures/EditorPreviews/Vehicles/Wheeled/Ural4320/Civilian/Ural4320_tanker_CIV_orange.edds"
+    }
+    REDEN_VariantEntry "{6A0B6758164B2B0A}" {
+     m_sResourceName "{B3C8EC88E7782C78}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_pohona.et"
+     m_sDisplayName "Pohona"
+     m_Image "{271F1A44BFBBC16E}UI/Textures/EditorPreviews/Vehicles/Wheeled/Ural4320/Civilian/Ural4320_tanker_CIV_pohona.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A0B6758798FB178}" {
+     ParentContextList {
+      "hood_front"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}

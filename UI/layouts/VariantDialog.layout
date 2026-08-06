@@ -1,0 +1,160 @@
+FrameWidgetClass {
+ Name "rootFrame"
+ Color 0.0865 0.0865 0.0865 1
+ {
+  OverlayWidgetClass "{6A09386F7E1F31D6}" {
+   Name "OverlayBlur"
+   Slot FrameWidgetSlot "{6A09386F7E1F3102}" {
+    Anchor 0 0 1 1
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 0
+    OffsetRight 0
+    SizeY 0
+    OffsetBottom 0
+   }
+   {
+    BlurWidgetClass "{6A09386E924D145A}" {
+     Name "Blur0"
+     Slot OverlayWidgetSlot "{6A09386E924D1475}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     "Inherit Color" 1
+    }
+   }
+  }
+  OverlayWidgetClass "{6A0938652FE6980D}" {
+   Name "OverlayWindow"
+   Slot FrameWidgetSlot "{6A09386F5DDB34F2}" {
+    Anchor 0 0 1 1
+    PositionX 0
+    OffsetLeft 50
+    PositionY 0
+    OffsetTop 50
+    SizeX -1820
+    OffsetRight 50
+    SizeY -1050
+    OffsetBottom 50
+   }
+   Opacity 0.97
+   {
+    PanelWidgetClass "{6A0B0BCACA51EF04}" {
+     Name "Panel0"
+     Slot OverlayWidgetSlot "{6A0B0BCACA51EF20}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.6376 0.6376 0.6376 1
+    }
+    ImageWidgetClass "{6A09386FF98D1D78}" {
+     Name "Image0"
+     Slot OverlayWidgetSlot "{6A09386FF98D1C91}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+     }
+     Color 0.0529 0.0529 0.0529 1
+    }
+    ButtonWidgetClass "{6A092AC1A51B997A}" : "{75C912A1C89BE6C2}UI/layouts/WidgetLibrary/Buttons/WLib_ButtonText.layout" {
+     Name "ButtonClose"
+     Slot OverlayWidgetSlot "{6A09386710D0DB31}" {
+      VerticalAlign 2
+      Padding 0 0 0 20
+     }
+     components {
+      SCR_ButtonTextComponent "{5548F0143AE99095}" {
+       m_sText "Close"
+      }
+     }
+     {
+      SizeLayoutWidgetClass "{5548EB41A8E48247}" {
+       Prefab "{5548EB41A8E48247}"
+       Slot ButtonWidgetSlot "{5548E6E7E6AEDDC1}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       AllowMinDesiredWidth 1
+       MinDesiredWidth 78.3
+       AllowMinDesiredHeight 1
+       MinDesiredHeight 44.9
+       {
+        OverlayWidgetClass "{5548EB41A8E48245}" {
+         Prefab "{5548EB41A8E48245}"
+         {
+          TextWidgetClass "{5548F014E72FB9DA}" {
+           Prefab "{5548F014E72FB9DA}"
+           "Font Size" 25
+           "Min Font Size" 25
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+    OverlayWidgetClass "{6A0B0BCBE97DF246}" {
+     Name "SelectionOverlay"
+     Slot OverlayWidgetSlot "{6A0B0BCBE97DF273}" {
+      HorizontalAlign 3
+      VerticalAlign 3
+      Padding 50 100 50 100
+     }
+     {
+      ImageWidgetClass "{6A0B0BCBD92E6FDE}" {
+       Name "Image0"
+       Slot OverlayWidgetSlot "{6A0B0BCBD92E6FFA}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       Color 0.0137 0.0137 0.0137 1
+      }
+      ScrollLayoutWidgetClass "{6A0B0BCB52FBDAFE}" {
+       Name "VehicleVariantScroll"
+       Slot OverlayWidgetSlot "{6A0B0BCB52FBDA1C}" {
+        HorizontalAlign 3
+        VerticalAlign 3
+       }
+       "Scrollbar Always Visible" 1
+       {
+        VerticalLayoutWidgetClass "{6A0B0BD40ABD28FA}" {
+         Name "VehicleVariantVerticalLayout"
+         Slot AlignableSlot "{6A0B0BD40ABD2816}" {
+          HorizontalAlign 3
+          VerticalAlign 3
+         }
+        }
+       }
+      }
+     }
+    }
+    HorizontalLayoutWidgetClass "{6A0CB4B761091912}" {
+     Name "HorizontalLayout0"
+     Slot OverlayWidgetSlot "{6A0CB4B7610918C0}" {
+      VerticalAlign 0
+      Padding 0 30 0 0
+     }
+     {
+      RichTextWidgetClass "{6A092AC1F72AB302}" : "{5E0F8422A1F05728}UI/layouts/WidgetLibrary/RichTextWidgets/RichText_Heading2.layout" {
+       Name "TextTitle"
+       Slot LayoutSlot "{6A0CB4B78F220DA6}" {
+       }
+       Text "Vehicle Repaint"
+       "Min Font Size" 40
+      }
+      RichTextWidgetClass "{6A0CB4B767FE780D}" : "{5E0F8422A1F05728}UI/layouts/WidgetLibrary/RichTextWidgets/RichText_Heading2.layout" {
+       Name "VehicleName"
+       Slot LayoutSlot "{6A0CB4B767FE7855}" {
+        Padding 15 0 0 0
+       }
+       "Is Visible" 0
+       Text ""
+       "Min Font Size" 40
+      }
+     }
+    }
+   }
+  }
+ }
+}

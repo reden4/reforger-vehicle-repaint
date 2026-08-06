@@ -1,0 +1,47 @@
+GenericEntity : "{F4B7F1D4D3ADE456}Prefabs/Structures/Signs/Military/Sign_VehicleRepair_US_01.et" {
+ ID "50D67C36F4200F97"
+ components {
+  MeshObject "{54969A6AAAADA251}" {
+   Materials {
+    MaterialAssignClass "{567878E31DD2ECE3}" {
+     SourceMaterial "SignRectangle_01_75x45_double"
+     AssignedMaterial "{00FB69DFF4DD9BD6}Assets/Structures/Signs/Military/Data/Sign_VehicleRepaint_US_01.emat"
+    }
+    MaterialAssignClass "{567878E31DD2EC0E}" {
+     SourceMaterial "SignRectangle_01_75x45_double_MLOD"
+     AssignedMaterial "{7D028FD841F28975}Assets/Structures/Signs/Military/Data/Sign_VehicleRepaint_US_01_MLOD.emat"
+    }
+   }
+  }
+  REDEN_RepaintStationComponent "{6A07374C9978C85B}" {
+  }
+  SCR_EditableEntityComponent "{5A2073F0C2F3A31A}" : "{7933327C6791C5D0}Prefabs/Editor/Components/Structures_SCR_EditableEntityComponent.ct" {
+   m_UIInfo SCR_EditableEntityUIInfo "{5298E609432D192D}" {
+    Name "Vehicle Repaint Station"
+    m_Image "{773EF3B35E502046}UI/Textures/EditorPreviews/Auto/Structures/Signs/Military/E_Sign_VehicleRepair_US_01.edds"
+    m_sFaction "US"
+    m_aAuthoredLabels {
+     FACTION_US REPAINT_ENABLED
+    }
+    m_aAutoLabels {
+     THEME_MILITARY THEME_SIGNS ENTITYTYPE_OBJECT SIZE_S
+    }
+   }
+  }
+  SCR_PreviewEntityComponent "{5A2073F0C2F37C42}" : "{6CADA7A88A6265FD}Prefabs/Editor/Components/PreviewEntityComponentClass.ct" {
+   m_bRuntime 0
+   m_aEntries {
+    SCR_BasePreviewEntry "{6A073754212633B0}" {
+     m_iParentID -1
+     m_Mesh "{A5B43FE12B863CFB}Assets/Structures/Signs/Military/SignRectangle_01_75x45_double.xob"
+     m_Flags HORIZONTAL
+     m_Shape MESH
+     m_iPivotID ""
+     m_vScale 1 1 1
+     m_vPosition 0 0 0
+     m_vAngles 0 0 0
+    }
+   }
+  }
+ }
+}

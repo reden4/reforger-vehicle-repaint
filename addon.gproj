@@ -1,0 +1,8 @@
+GameProject {
+ ID "VehicleRepaint"
+ GUID "6A04FEA53FEA8B29"
+ TITLE "Vehicle Repaint"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}
