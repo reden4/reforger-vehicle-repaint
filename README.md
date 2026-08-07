@@ -7,7 +7,7 @@
 # Vehicle Repaint
 
 Vehicle Repaint enables you to repaint vehicles in Arma Reforger. Currently, the repaint is limited to switching to colors of vehicles already in the game.
-Current limitation - vehicle inventory must be empty before the repaint can be performed.
+Current limitation - vehicle inventory must be empty before the repaint can be performed. For this reason, only civilian vehicles have been included until transfer of inventory is implemented.
 
 ## How to use
 A vehicle must be near a Vehicle Repaint Station (signpost) to be repainted.
