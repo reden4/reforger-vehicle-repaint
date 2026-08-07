@@ -37,21 +37,12 @@ $grp GenericEntity : "{9178EA24D8CD3C7E}PrefabsEditable/Auto/Structures/Signs/Mi
   angles 0 180 0
  }
  {
-  coords 125.707 1 124.288
- }
- {
   coords 125.864 1 133.984
   angles 0 180 0
  }
  {
   coords 120.956 1 133.984
   angles 0 180 0
- }
- {
-  coords 130.025 1 124.288
- }
- {
-  coords 134.913 1 124.288
  }
  {
   coords 115.76 1 133.984
@@ -62,15 +53,6 @@ $grp GenericEntity : "{9178EA24D8CD3C7E}PrefabsEditable/Auto/Structures/Signs/Mi
   angles 0 180 0
  }
  {
-  coords 140.207 1 124.336
- }
- {
-  coords 145.754 1 124.384
- }
- {
-  coords 151.333 1 124.432
- }
- {
   coords 105.163 1 133.917
   angles 0 180 0
  }
@@ -79,21 +61,12 @@ $grp GenericEntity : "{9178EA24D8CD3C7E}PrefabsEditable/Auto/Structures/Signs/Mi
   angles 0 180 0
  }
  {
-  coords 157.908 1 124.432
- }
- {
-  coords 165.76 1 124.364
- }
- {
   coords 91.94 1 133.862
   angles 0 180 0
  }
  {
   coords 85.219 1 133.819
   angles 0 180 0
- }
- {
-  coords 172.25 1 124.412
  }
 }
 Vehicle S105_darkblue1 : "{9C3269FB43F989A3}Prefabs/Vehicles/Wheeled/S105/S105_darkblue.et" {
@@ -124,6 +97,35 @@ Vehicle UAZ452_transport_CIV_orange1 : "{BB84BDE1707A38EB}Prefabs/Vehicles/Wheel
 Vehicle UAZ469_covered_CIV_blue1 : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_blue.et" {
  coords 113.049 1 134.291
  angles 0 180 0
+}
+$grp GenericEntity : "{ECAE7E93091886CB}PrefabsEditable/Auto/Structures/Signs/Military/E_Sign_VehicleRepaint_USSR_01.et" {
+ {
+  coords 125.707 1 124.288
+ }
+ {
+  coords 130.025 1 124.288
+ }
+ {
+  coords 134.913 1 124.288
+ }
+ {
+  coords 140.207 1 124.336
+ }
+ {
+  coords 145.754 1 124.384
+ }
+ {
+  coords 151.333 1 124.432
+ }
+ {
+  coords 157.908 1 124.432
+ }
+ {
+  coords 165.76 1 124.364
+ }
+ {
+  coords 172.25 1 124.412
+ }
 }
 Vehicle Ural4320_transport_covered_CIV_blue1 : "{F66EAD0D2016B6BA}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_transport_covered_CIV_blue.et" {
  coords 95.408 1 135.894
