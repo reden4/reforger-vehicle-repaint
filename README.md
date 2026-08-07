@@ -6,6 +6,8 @@
 
 # Vehicle Repaint
 
+Find this mod on the workshop: https://reforger.armaplatform.com/workshop/6A04FEA53FEA8B29-VehicleRepaint
+
 Vehicle Repaint enables you to repaint vehicles in Arma Reforger. Currently, the repaint is limited to switching to colors of vehicles already in the game.
 Current limitation - vehicle inventory must be empty before the repaint can be performed. For this reason, only civilian vehicles have been included until transfer of inventory is implemented.
 
