@@ -1,6 +1,10 @@
 Vehicle S1203_transport_red1 : "{11A28C90DB40318D}Prefabs/Vehicles/Wheeled/S1203/S1203_transport_red.et" {
  coords 137.278 1 122.732
 }
+Vehicle UAZ452_cargo_CIV_blue1 : "{1D96D899FA313A08}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_cargo_CIV_blue.et" {
+ coords 81.942 1 134.401
+ angles 0 180 0
+}
 Vehicle Ural4320_tanker_CIV_orange1 : "{4A59DAEFE645E8A0}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_orange.et" {
  coords 154.424 1 121.155
 }
@@ -77,10 +81,31 @@ $grp GenericEntity : "{9178EA24D8CD3C7E}PrefabsEditable/Auto/Structures/Signs/Mi
  {
   coords 157.908 1 124.432
  }
+ {
+  coords 165.76 1 124.364
+ }
+ {
+  coords 91.94 1 133.862
+  angles 0 180 0
+ }
+ {
+  coords 85.219 1 133.819
+  angles 0 180 0
+ }
+ {
+  coords 172.25 1 124.412
+ }
 }
 Vehicle S105_darkblue1 : "{9C3269FB43F989A3}Prefabs/Vehicles/Wheeled/S105/S105_darkblue.et" {
  coords 127.882 1 134.352
  angles 0 180 0
+}
+Vehicle UAZ452_transport_CIV_blue1 : "{A2C4DBCDDE967600}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_blue.et" {
+ coords 88.819 1 134.305
+ angles 0 180 0
+}
+Vehicle UAZ452_cargo_CIV_orange1 : "{A2E8114A16D3F822}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_cargo_CIV_orange.et" {
+ coords 176.008 1 122.647
 }
 Vehicle UAZ469_covered_CIV_red1 : "{A4D16A62B432451A}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_red.et" {
  coords 142.995 1 122.799
@@ -92,6 +117,9 @@ Vehicle Mi8MT_unarmed_civ_blue1 : "{AB9ED3A33EE1B630}Prefabs/Vehicles/Helicopter
 Vehicle Ural4320_tanker_CIV_pohona1 : "{B3C8EC88E7782C78}Prefabs/Vehicles/Wheeled/Ural4320/Ural4320_tanker_CIV_pohona.et" {
  coords 102.06 1 135.815
  angles 0 180 0
+}
+Vehicle UAZ452_transport_CIV_orange1 : "{BB84BDE1707A38EB}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_orange.et" {
+ coords 169.074 1 122.649
 }
 Vehicle UAZ469_covered_CIV_blue1 : "{C8B16ABCA57679A2}Prefabs/Vehicles/Wheeled/UAZ469/UAZ469_covered_CIV_blue.et" {
  coords 113.049 1 134.291
