@@ -1,0 +1,44 @@
+Vehicle : "{92AA1080824A3F7E}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport_base.et" {
+ ID "BBCBA43A9778AE21"
+ components {
+  REDEN_VehicleVariantComponent "{6A0D7DD42181E85E}" {
+   m_sVehicleName "UAZ-452 (Transport)"
+   m_aVariants {
+    REDEN_VariantEntry "{6A0D7DD41B9C0014}" {
+     m_sResourceName "{A2C4DBCDDE967600}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_blue.et"
+     m_sDisplayName "Blue"
+     m_Image "{271022FE2B3A7EE6}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_blue.edds"
+    }
+    REDEN_VariantEntry "{6A0D7DD4006CC910}" {
+     m_sResourceName "{780FA841BFE4077F}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_grey.et"
+     m_sDisplayName "Grey"
+     m_Image "{4D190C6904649B3D}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_grey.edds"
+    }
+    REDEN_VariantEntry "{6A0D7DD479D7CF40}" {
+     m_sResourceName "{BB84BDE1707A38EB}Prefabs/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_orange.et"
+     m_sDisplayName "Orange"
+     m_Image "{01BCB32790D0132A}UI/Textures/EditorPreviews/Vehicles/Wheeled/UAZ452/UAZ452_transport_CIV_orange.edds"
+    }
+   }
+  }
+  SCR_EditableVehicleComponent "{50DEB7C26B5EB312}" {
+   m_UIInfo SCR_EditableVehicleUIInfo "{5298E609432D192D}" {
+    m_aAuthoredLabels + {
+     REPAINT_ENABLED
+    }
+   }
+  }
+  ActionsManagerComponent "{C97BE5489221AE18}" {
+   additionalActions {
+    REDEN_VehicleVariantUserAction "{6A0D7DD444BA68F7}" {
+     ParentContextList {
+      "hood_front"
+     }
+     m_bLoopAction 0
+     m_eShownInVehicleState NOT_IN_VEHICLE
+     m_bSameVehicleOnly 0
+    }
+   }
+  }
+ }
+}
