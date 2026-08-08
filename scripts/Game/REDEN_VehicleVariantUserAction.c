@@ -13,23 +13,29 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 	//------------------------------------------------------------------------------------------------
 	override void PerformAction(IEntity pOwnerEntity, IEntity pUserEntity)
 	{
+		PlayerController pc = GetGame().GetPlayerController();
+		if (!pc)
+			return;
+	
+		// Only run for the local player
+		if (pc.GetControlledEntity() != pUserEntity)
+			return;
+	
 		REDEN_VehicleVariantComponent comp = REDEN_VehicleVariantComponent.Cast(
 			pOwnerEntity.FindComponent(REDEN_VehicleVariantComponent)
 		);
-
+	
 		if (!comp)
 			return;
-
+	
 		MenuBase menu = GetGame().GetMenuManager().OpenMenu(ChimeraMenuPreset.REDEN_VariantLayout);
-
 		if (!menu)
 			return;
-
+	
 		REDEN_VariantDialogUI variantMenu = REDEN_VariantDialogUI.Cast(menu);
-
 		if (!variantMenu)
 			return;
-
+	
 		variantMenu.SetVehicleVariantComponent(comp);
 	}
 
