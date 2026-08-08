@@ -11,8 +11,6 @@ class REDEN_VariantDialogUI : MenuBase
 	//------------------------------------------------------------------------------------------------
 	protected override void OnMenuOpen()
 	{
-		Print("OnMenuOpen: menu/dialog opened!", LogLevel.NORMAL);
-
 		Widget rootWidget = GetRootWidget();
 		if (!rootWidget)
 		{
