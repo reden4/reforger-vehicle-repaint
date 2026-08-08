@@ -13,9 +13,33 @@ class REDEN_VariantButtonCallback
 
 	void OnClick()
 	{
-		if (m_Component)
-			m_Component.RequestVariantSwap(m_iIndex);
+		if (!m_Component)
+			return;
 
+		IEntity vehicle = m_Component.GetOwner();
+		if (!vehicle)
+			return;
+
+		RplId vehicleId = Replication.FindItemId(vehicle);
+
+		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
+		if (!pc)
+			return;
+
+		IEntity player = pc.GetControlledEntity();
+		if (!player)
+			return;
+
+		REDEN_PlayerVariantComponent playerComp =
+			REDEN_PlayerVariantComponent.Cast(
+				player.FindComponent(REDEN_PlayerVariantComponent)
+			);
+
+		if (!playerComp)
+			return;
+
+		playerComp.RequestVehicleSwap(vehicleId, m_iIndex);
+		
 		if (m_Menu)
 			m_Menu.Close();
 	}
