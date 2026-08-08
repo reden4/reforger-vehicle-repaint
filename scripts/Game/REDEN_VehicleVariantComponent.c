@@ -8,32 +8,15 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 	[Attribute("", desc: "Vehicle Variants")]
 	protected ref array<ref REDEN_VariantEntry> m_aVariants;
 
-	// === PUBLIC ENTRY POINT ===
 	//------------------------------------------------------------------------------------------------
-	void RequestVariantSwap(int variantIndex)
+	void DoSwap(int variantIndex)
 	{
 		if (!Replication.IsServer())
 		{
-			// Send request to server
-			Rpc(RpcDoSwap, variantIndex);
+			Print("DoSwap called on CLIENT - aborting");
 			return;
 		}
 
-		DoSwap(variantIndex);
-	}
-
-	// === RPC ===
-	//------------------------------------------------------------------------------------------------
-	[RplRpc(RplChannel.Reliable, RplRcver.Server)]
-	protected void RpcDoSwap(int variantIndex)
-	{
-		DoSwap(variantIndex);
-	}
-
-	// === CORE LOGIC ===
-	//------------------------------------------------------------------------------------------------
-	protected void DoSwap(int variantIndex)
-	{
 		if (!m_aVariants || variantIndex < 0 || variantIndex >= m_aVariants.Count())
 			return;
 
@@ -41,38 +24,37 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 		if (!owner)
 			return;
 
-		//Need to ensure there are no occupants before doing the swap
+		// Validation
 		if (!REDEN_VehicleVariantUtils.IsValidOccupantState(owner))
 			return;
 
-		//Need to ensure the vehicle inventory is empty before doing the swap
-		if (!REDEN_VehicleVariantUtils.IsValidInventoryState(owner)) {
+		if (!REDEN_VehicleVariantUtils.IsValidInventoryState(owner))
 			return;
-		}
 
 		// Save transform
 		vector pos = owner.GetOrigin();
 		vector rot = owner.GetAngles();
 
-		// --- Save basic state ---
+		// Save fuel
 		map<int, float> fuelTankMap = GetFuelSafe(owner);
 
-		// --- Delete old vehicle ---
+		// Delete old vehicle (SERVER ONLY)
 		SCR_EntityHelper.DeleteEntityAndChildren(owner);
 
-		// --- Spawn new variant ---
+		// Spawn new
 		IEntity newVehicle = SpawnNewVariant(variantIndex, pos);
-
 		if (!newVehicle)
 			return;
 
 		newVehicle.SetAngles(rot);
 
-		// --- Restore state ---
+		// Restore state
 		SetFuelSafe(newVehicle, fuelTankMap);
 
-		//Empty the new vehicle's inventory - may have spawned with default items e.g. bandages
+		// Cleanup default inventory
 		ClearVehicleInventory(newVehicle);
+
+		Print("Vehicle variant swapped successfully (SERVER)");
 	}
 
 	//------------------------------------------------------------------------------------------------
@@ -82,81 +64,72 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 	}
 
 	// =========================
-	// === Helper functions ===
+	// Helpers
 	// =========================
-	//------------------------------------------------------------------------------------------------
+
 	protected IEntity SpawnNewVariant(int variantIndex, vector pos)
 	{
-		ResourceName newPrefab = m_aVariants.Get(variantIndex).m_sResourceName;
+		ResourceName prefab = m_aVariants[variantIndex].m_sResourceName;
 
 		EntitySpawnParams params = new EntitySpawnParams();
 		params.TransformMode = ETransformMode.WORLD;
 		params.Transform[3] = pos;
 
-		return GetGame().SpawnEntityPrefab(Resource.Load(newPrefab), GetGame().GetWorld(), params);
+		return GetGame().SpawnEntityPrefab(Resource.Load(prefab), GetGame().GetWorld(), params);
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected array<SCR_FuelNode> GetFuelNodes(IEntity vehicle)
 	{
-		SCR_FuelManagerComponent fuelComp = SCR_FuelManagerComponent.Cast(vehicle.FindComponent(SCR_FuelManagerComponent));
-		array<SCR_FuelNode> fuelNodes = {};
-		if (fuelComp)
-		{
-			fuelComp.GetScriptedFuelNodesList(fuelNodes);
-			return fuelNodes;
-		}
+		SCR_FuelManagerComponent fuelComp = SCR_FuelManagerComponent.Cast(
+			vehicle.FindComponent(SCR_FuelManagerComponent)
+		);
 
-		return fuelNodes;
+		array<SCR_FuelNode> nodes = {};
+		if (fuelComp)
+			fuelComp.GetScriptedFuelNodesList(nodes);
+
+		return nodes;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Get the fuel tank IDs and fuel amounts of a given vehicle
-	//! \param[in] vehicle to get fuel tank info from
-	//! \return map of fuel tank IDs and fuel amount
 	protected map<int, float> GetFuelSafe(IEntity vehicle)
 	{
-		array<SCR_FuelNode> fuelNodes = GetFuelNodes(vehicle);
-		map<int, float> fuelTankMap = new map<int, float>();
-		foreach (SCR_FuelNode fuelNode : fuelNodes)
+		map<int, float> result = new map<int, float>();
+
+		foreach (SCR_FuelNode node : GetFuelNodes(vehicle))
 		{
-			fuelTankMap.Insert(fuelNode.GetFuelTankID(), fuelNode.GetFuel())
+			result.Insert(node.GetFuelTankID(), node.GetFuel());
 		}
 
-		return fuelTankMap;
+		return result;
 	}
 
-	//------------------------------------------------------------------------------------------------
-	//! Set amount of fuel for each fuel tank on a given vehicle
-	//! \param[in] map of fuel tank IDs and fuel amounts
-	protected void SetFuelSafe(IEntity vehicle, map<int, float> fuelTankMap)
+	protected void SetFuelSafe(IEntity vehicle, map<int, float> data)
 	{
-		array<SCR_FuelNode> fuelNodes = GetFuelNodes(vehicle);
-		foreach (SCR_FuelNode fuelNode : fuelNodes)
+		foreach (SCR_FuelNode node : GetFuelNodes(vehicle))
 		{
-			int fuelTankID = fuelNode.GetFuelTankID();
-			float fuelAmount = fuelTankMap.Get(fuelTankID);
-			fuelNode.SetFuel(fuelAmount);
+			int id = node.GetFuelTankID();
+			if (data.Contains(id))
+				node.SetFuel(data[id]);
 		}
 	}
 
-	//------------------------------------------------------------------------------------------------
 	protected void ClearVehicleInventory(IEntity vehicle)
 	{
-		SCR_VehicleInventoryStorageManagerComponent inventoryComp = SCR_VehicleInventoryStorageManagerComponent.Cast(vehicle.FindComponent(SCR_VehicleInventoryStorageManagerComponent));
+		SCR_VehicleInventoryStorageManagerComponent inv =
+			SCR_VehicleInventoryStorageManagerComponent.Cast(
+				vehicle.FindComponent(SCR_VehicleInventoryStorageManagerComponent)
+			);
 
-		if (!inventoryComp)
+		if (!inv)
 			return;
 
-		array<IEntity> inventoryItems = {};
-		inventoryComp.GetItems(inventoryItems);
+		array<IEntity> items = {};
+		inv.GetItems(items);
 
-		foreach (IEntity item : inventoryItems)
+		foreach (IEntity item : items)
 		{
 			if (item)
-			{
 				SCR_EntityHelper.DeleteEntityAndChildren(item);
-			}
 		}
 	}
 }
