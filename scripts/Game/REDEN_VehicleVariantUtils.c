@@ -67,4 +67,24 @@ class REDEN_VehicleVariantUtils
 
 		return true; // continue searching
 	}
+	
+	//------------------------------------------------------------------------------------------------
+	static bool VehicleHasSupplies(IEntity vehicle)
+	{
+	    SCR_ResourceComponent resourceComponent =
+	        SCR_ResourceComponent.FindResourceComponent(vehicle);
+	
+	    if (!resourceComponent)
+	        return false;
+	
+	    float supplies;
+	
+	    if (!SCR_ResourceSystemHelper.GetStoredResources(
+	        resourceComponent,
+	        supplies,
+	        EResourceType.SUPPLIES))
+	        return false;
+	
+	    return supplies > 0;
+	}
 }
