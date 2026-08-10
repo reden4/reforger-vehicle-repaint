@@ -1,0 +1,17 @@
+MetaFileClass {
+ Name "{C7F14938A1857F4E}Configs/REDEN_Hint_VehicleInventoryNotEmpty.conf"
+ Configurations {
+  CONFResourceClass PC {
+  }
+  CONFResourceClass XBOX_ONE : PC {
+  }
+  CONFResourceClass XBOX_SERIES : PC {
+  }
+  CONFResourceClass PS4 : PC {
+  }
+  CONFResourceClass PS5 : PC {
+  }
+  CONFResourceClass HEADLESS : PC {
+  }
+ }
+}
