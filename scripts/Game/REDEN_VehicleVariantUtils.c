@@ -18,18 +18,27 @@ class REDEN_VehicleVariantUtils
 	//! Inventory state is considered valid if vehicle has no items in the inventory
 	static bool IsValidInventoryState(IEntity vehicle)
 	{
-		SCR_VehicleInventoryStorageManagerComponent inventoryComp = SCR_VehicleInventoryStorageManagerComponent.Cast(vehicle.FindComponent(SCR_VehicleInventoryStorageManagerComponent));
-
-		if (!inventoryComp)
+		SCR_UniversalInventoryStorageComponent storage =
+			SCR_UniversalInventoryStorageComponent.Cast(
+				vehicle.FindComponent(SCR_UniversalInventoryStorageComponent)
+			);
+	
+		if (!storage)
+		{
 			return false;
-
-		array<IEntity> inventoryItems = {};
-		inventoryComp.GetItems(inventoryItems);
-
-		if (inventoryItems.Count() > 0)
-			return false;
-
-		return true;
+		}
+	
+		array<InventoryItemComponent> ownedItems = {};
+	
+		storage.GetOwnedItems(ownedItems, true);
+		
+		foreach (InventoryItemComponent itemComp : ownedItems)
+		{
+			if (!itemComp)
+				continue;	
+		}
+	
+		return ownedItems.Count() == 0;
 	}
 
 	//------------------------------------------------------------------------------------------------

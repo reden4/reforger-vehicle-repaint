@@ -5,4 +5,31 @@ GameProject {
  Dependencies {
   "58D0FB3206B6F859"
  }
+ Configurations {
+  GameProjectConfig PC {
+   WidgetManagerSettings WidgetManagerSettings "{AC4BE58770485E02}" {
+    StringTables {
+     StringTableDefinition "{6A14E59237072E72}" {
+      StringTableSource "{A9BC9E730A903D3C}Configs/REDEN_VehicleRepaintStringTable.st"
+      Languages {
+       LanguageDefinition "{6A14E592292F84FF}" {
+        Code "en_us"
+        StringTableRuntime "{2D157A00FC811D3E}Configs/REDEN_VehicleRepaintStringTable.en_us.conf"
+       }
+      }
+     }
+    }
+   }
+  }
+  GameProjectConfig XBOX_ONE {
+  }
+  GameProjectConfig XBOX_SERIES {
+  }
+  GameProjectConfig PS4 {
+  }
+  GameProjectConfig PS5 {
+  }
+  GameProjectConfig HEADLESS {
+  }
+ }
 }
