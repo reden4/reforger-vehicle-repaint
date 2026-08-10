@@ -23,17 +23,17 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 		if (pc.GetControlledEntity() != pUserEntity)
 		{
 			Print("PerformAction attempted for controlled entity that is not the user entity", LogLevel.WARNING);
-			return;		
+			return;
 		}
-	
+
 		REDEN_VehicleVariantComponent comp = REDEN_VehicleVariantComponent.Cast(
 			pOwnerEntity.FindComponent(REDEN_VehicleVariantComponent)
 		);
-	
+
 		if (!comp)
 		{
 			Print("PerformAction attempted for vehicle that does not contain REDEN_VehicleVariantComponent", LogLevel.ERROR);
-			return;		
+			return;
 		}
 
 		MenuBase menu = GetGame().GetMenuManager().OpenMenu(ChimeraMenuPreset.REDEN_VariantLayout);
@@ -42,7 +42,7 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 			Print("Unable to open menu for REDEN_VariantLayout", LogLevel.ERROR);
 			return;
 		}
-		
+
 		REDEN_VariantDialogUI variantMenu = REDEN_VariantDialogUI.Cast(menu);
 		if (!variantMenu)
 		{
@@ -73,10 +73,10 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 		IEntity owner = GetOwner();
 		if (!owner)
 			return false;
-	
+
 		if (!REDEN_VehicleVariantUtils.IsValidOccupantState(owner))
 			return false;
-	
+
 		return true;
 	}
 
@@ -89,7 +89,6 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 			outName = REDEN_VehicleVariantActionNames.VEHICLE_OCCUPIED_ACTION_NAME;
 			return true;
 		}
-
 
 		if (!m_bHasCustomName)
 		{

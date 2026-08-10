@@ -22,22 +22,22 @@ class REDEN_VehicleVariantUtils
 			SCR_UniversalInventoryStorageComponent.Cast(
 				vehicle.FindComponent(SCR_UniversalInventoryStorageComponent)
 			);
-	
+
 		if (!storage)
 		{
 			return false;
 		}
-	
+
 		array<InventoryItemComponent> ownedItems = {};
-	
+
 		storage.GetOwnedItems(ownedItems, true);
-		
+
 		foreach (InventoryItemComponent itemComp : ownedItems)
 		{
 			if (!itemComp)
-				continue;	
+				continue;
 		}
-	
+
 		return ownedItems.Count() == 0;
 	}
 

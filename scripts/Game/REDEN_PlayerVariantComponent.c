@@ -1,6 +1,6 @@
 class REDEN_PlayerVariantComponentClass : ScriptComponentClass {}
 
-enum REDEN_VehicleSwapResult 
+enum REDEN_VehicleSwapResult
 {
 	SUCCESS,
 	INVENTORY_NOT_EMPTY,
@@ -9,12 +9,10 @@ enum REDEN_VehicleSwapResult
 
 class REDEN_PlayerVariantComponent : ScriptComponent
 {
-	
 	protected static const ResourceName HINT_INV_NOT_EMPTY = "{C7F14938A1857F4E}Configs/REDEN_Hint_VehicleInventoryNotEmpty.conf";
-	
+
 	protected static const ResourceName HINT_OCCUPIED = "{7641C17C21D1296B}Configs/REDEN_Hint_VehicleOccupied.conf";
 
-	
 	//------------------------------------------------------------------------------------------------
 	void RequestVehicleSwap(RplId vehicleId, int variantIndex)
 	{
@@ -41,16 +39,16 @@ class REDEN_PlayerVariantComponent : ScriptComponent
 
 		if (!comp)
 		{
-			Print("REDEN_VehicleVariantComponent does not exist on vehicle entity");
+			Print("REDEN_VehicleVariantComponent does not exist on vehicle entity", LogLevel.ERROR);
 			return;
 		}
-		
+
 		if (!REDEN_VehicleVariantUtils.IsValidOccupantState(vehicle))
 		{
 			Rpc(RpcSwapResult, REDEN_VehicleSwapResult.VEHICLE_OCCUPIED);
 			return;
 		}
-	
+
 		if (!REDEN_VehicleVariantUtils.IsValidInventoryState(vehicle))
 		{
 			Rpc(RpcSwapResult, REDEN_VehicleSwapResult.INVENTORY_NOT_EMPTY);
@@ -58,10 +56,10 @@ class REDEN_PlayerVariantComponent : ScriptComponent
 		}
 
 		comp.DoSwap(variantIndex);
-		
+
 		Rpc(RpcSwapResult, REDEN_VehicleSwapResult.SUCCESS);
 	}
-	
+
 	[RplRpc(RplChannel.Reliable, RplRcver.Owner)]
 	protected void RpcSwapResult(REDEN_VehicleSwapResult result)
 	{
@@ -69,47 +67,47 @@ class REDEN_PlayerVariantComponent : ScriptComponent
 		{
 			case REDEN_VehicleSwapResult.SUCCESS:
 				break;
-	
+
 			case REDEN_VehicleSwapResult.INVENTORY_NOT_EMPTY:
 			{
 				Print("SWAP FAILED: vehicle inventory not empty", LogLevel.WARNING);
-	
+
 				Resource res = Resource.Load(HINT_INV_NOT_EMPTY);
 				if (!res || !res.IsValid())
 				{
 					Print("Failed to load hint resource", LogLevel.ERROR);
 					return;
 				}
-	
+
 				SCR_HintUIInfo hintInfo = SCR_HintUIInfo.Cast(BaseContainerTools.CreateInstanceFromContainer(res.GetResource().ToBaseContainer()));
 				if (!hintInfo)
 				{
 					Print("Failed to cast hint resource", LogLevel.ERROR);
 					return;
 				}
-	
+
 				SCR_HintManagerComponent.GetInstance().ShowHint(hintInfo);
 				break;
 			}
-			
+
 			case REDEN_VehicleSwapResult.VEHICLE_OCCUPIED:
 			{
 				Print("SWAP FAILED: vehicle must not be occupied", LogLevel.WARNING);
-				
+
 				Resource res = Resource.Load(HINT_INV_NOT_EMPTY);
 				if (!res || !res.IsValid())
 				{
 					Print("Failed to load hint resource", LogLevel.ERROR);
 					return;
 				}
-	
+
 				SCR_HintUIInfo hintInfo = SCR_HintUIInfo.Cast(BaseContainerTools.CreateInstanceFromContainer(res.GetResource().ToBaseContainer()));
 				if (!hintInfo)
 				{
 					Print("Failed to cast hint resource", LogLevel.ERROR);
 					return;
 				}
-	
+
 				SCR_HintManagerComponent.GetInstance().ShowHint(hintInfo);
 				break;
 			}

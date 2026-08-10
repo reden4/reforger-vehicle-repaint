@@ -16,7 +16,7 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 			Print("DoSwap called on CLIENT - aborting", LogLevel.WARNING);
 			return;
 		}
-		
+
 		if (!m_aVariants || m_aVariants.Count() == 0)
 		{
 			Print("No variants specified for vehicle", LogLevel.ERROR);
@@ -61,7 +61,6 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 			return;
 		}
 
-
 		newVehicle.SetAngles(rot);
 
 		// Restore state
@@ -69,8 +68,6 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 
 		// Cleanup default inventory
 		ClearVehicleInventory(newVehicle);
-
-		Print("Vehicle variant swapped successfully (SERVER)");
 	}
 
 	//------------------------------------------------------------------------------------------------

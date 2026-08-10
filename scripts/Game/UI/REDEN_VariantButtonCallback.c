@@ -23,7 +23,7 @@ class REDEN_VariantButtonCallback
 		if (!vehicle)
 		{
 			Print("No entity exists as owner of component", LogLevel.ERROR);
-			return;		
+			return;
 		}
 
 		RplId vehicleId = Replication.FindItemId(vehicle);
@@ -39,7 +39,7 @@ class REDEN_VariantButtonCallback
 		if (!player)
 		{
 			Print("Unable to get controlled entity", LogLevel.ERROR);
-			return;		
+			return;
 		}
 
 		REDEN_PlayerVariantComponent playerComp =
@@ -50,11 +50,11 @@ class REDEN_VariantButtonCallback
 		if (!playerComp)
 		{
 			Print("Unable to find REDEN_PlayerVariantComponent on player entity", LogLevel.ERROR);
-			return;		
+			return;
 		}
 
 		playerComp.RequestVehicleSwap(vehicleId, m_iIndex);
-		
+
 		if (m_Menu)
 			m_Menu.Close();
 	}
