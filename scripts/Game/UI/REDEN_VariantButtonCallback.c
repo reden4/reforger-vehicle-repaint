@@ -14,21 +14,33 @@ class REDEN_VariantButtonCallback
 	void OnClick()
 	{
 		if (!m_Component)
+		{
+			Print("No component exists to get vehicle from", LogLevel.ERROR);
 			return;
+		}
 
 		IEntity vehicle = m_Component.GetOwner();
 		if (!vehicle)
-			return;
+		{
+			Print("No entity exists as owner of component", LogLevel.ERROR);
+			return;		
+		}
 
 		RplId vehicleId = Replication.FindItemId(vehicle);
 
 		SCR_PlayerController pc = SCR_PlayerController.Cast(GetGame().GetPlayerController());
 		if (!pc)
+		{
+			Print("Unable to get SCR_PlayerController", LogLevel.ERROR);
 			return;
+		}
 
 		IEntity player = pc.GetControlledEntity();
 		if (!player)
-			return;
+		{
+			Print("Unable to get controlled entity", LogLevel.ERROR);
+			return;		
+		}
 
 		REDEN_PlayerVariantComponent playerComp =
 			REDEN_PlayerVariantComponent.Cast(
@@ -36,7 +48,10 @@ class REDEN_VariantButtonCallback
 			);
 
 		if (!playerComp)
-			return;
+		{
+			Print("Unable to find REDEN_PlayerVariantComponent on player entity", LogLevel.ERROR);
+			return;		
+		}
 
 		playerComp.RequestVehicleSwap(vehicleId, m_iIndex);
 		

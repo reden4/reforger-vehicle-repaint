@@ -13,16 +13,28 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 	{
 		if (!Replication.IsServer())
 		{
-			Print("DoSwap called on CLIENT - aborting");
+			Print("DoSwap called on CLIENT - aborting", LogLevel.WARNING);
+			return;
+		}
+		
+		if (!m_aVariants || m_aVariants.Count() == 0)
+		{
+			Print("No variants specified for vehicle", LogLevel.ERROR);
 			return;
 		}
 
-		if (!m_aVariants || variantIndex < 0 || variantIndex >= m_aVariants.Count())
+		if (variantIndex < 0 || variantIndex >= m_aVariants.Count())
+		{
+			Print("Invalid variant index provided", LogLevel.ERROR);
 			return;
+		}
 
 		IEntity owner = GetOwner();
 		if (!owner)
+		{
+			Print("Unable to get owning entity of component", LogLevel.ERROR);
 			return;
+		}
 
 		// Validation
 		if (!REDEN_VehicleVariantUtils.IsValidOccupantState(owner))
@@ -44,7 +56,11 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 		// Spawn new
 		IEntity newVehicle = SpawnNewVariant(variantIndex, pos);
 		if (!newVehicle)
+		{
+			Print("Unable to get new vehicle variant", LogLevel.ERROR);
 			return;
+		}
+
 
 		newVehicle.SetAngles(rot);
 
@@ -120,8 +136,10 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 				vehicle.FindComponent(SCR_VehicleInventoryStorageManagerComponent)
 			);
 
-		if (!inv)
+		if (!inv) {
+			Print("Unable to get inventory of vehicle", LogLevel.WARNING);
 			return;
+		}
 
 		array<IEntity> items = {};
 		inv.GetItems(items);

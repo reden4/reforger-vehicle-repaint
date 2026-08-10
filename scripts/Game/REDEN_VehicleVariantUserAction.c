@@ -1,6 +1,5 @@
 class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 {
-	bool m_bOccupied;
 	bool m_bInventoryContainsItems;
 	bool m_bHasCustomName;
 
@@ -15,27 +14,42 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 	{
 		PlayerController pc = GetGame().GetPlayerController();
 		if (!pc)
+		{
+			Print("PerformAction attempted for non player controller", LogLevel.WARNING);
 			return;
-	
+		}
+
 		// Only run for the local player
 		if (pc.GetControlledEntity() != pUserEntity)
-			return;
+		{
+			Print("PerformAction attempted for controlled entity that is not the user entity", LogLevel.WARNING);
+			return;		
+		}
 	
 		REDEN_VehicleVariantComponent comp = REDEN_VehicleVariantComponent.Cast(
 			pOwnerEntity.FindComponent(REDEN_VehicleVariantComponent)
 		);
 	
 		if (!comp)
-			return;
-	
+		{
+			Print("PerformAction attempted for vehicle that does not contain REDEN_VehicleVariantComponent", LogLevel.ERROR);
+			return;		
+		}
+
 		MenuBase menu = GetGame().GetMenuManager().OpenMenu(ChimeraMenuPreset.REDEN_VariantLayout);
 		if (!menu)
+		{
+			Print("Unable to open menu for REDEN_VariantLayout", LogLevel.ERROR);
 			return;
-	
+		}
+		
 		REDEN_VariantDialogUI variantMenu = REDEN_VariantDialogUI.Cast(menu);
 		if (!variantMenu)
+		{
+			Print("Unable to get REDEN_VariantDialogUI", LogLevel.ERROR);
 			return;
-	
+		}
+
 		variantMenu.SetVehicleVariantComponent(comp);
 	}
 
@@ -57,45 +71,25 @@ class REDEN_VehicleVariantUserAction : SCR_ScriptedUserAction
 	override bool CanBePerformedScript(IEntity user)
 	{
 		IEntity owner = GetOwner();
-
 		if (!owner)
 			return false;
-
-		//Need to ensure there are no occupants before doing the swap
+	
 		if (!REDEN_VehicleVariantUtils.IsValidOccupantState(owner))
-		{
-			m_bOccupied = true;
 			return false;
-		}
-
-		m_bOccupied = false;
-
-		//Need to ensure the vehicle inventory is empty before doing the swap
-		if (!REDEN_VehicleVariantUtils.IsValidInventoryState(owner))
-		{
-			m_bInventoryContainsItems = true;
-			return false;
-		}
-
-		m_bInventoryContainsItems = false;
-
+	
 		return true;
 	}
 
 	//------------------------------------------------------------------------------------------------
 	override bool GetActionNameScript(out string outName)
 	{
-		if (m_bOccupied)
+		IEntity owner = GetOwner();
+		if (!REDEN_VehicleVariantUtils.IsValidOccupantState(owner))
 		{
 			outName = REDEN_VehicleVariantActionNames.VEHICLE_OCCUPIED_ACTION_NAME;
 			return true;
 		}
 
-		if (m_bInventoryContainsItems)
-		{
-			outName = REDEN_VehicleVariantActionNames.VEHICLE_INVENTORY_NOT_EMPTY_ACTION_NAME;
-			return true;
-		}
 
 		if (!m_bHasCustomName)
 		{
