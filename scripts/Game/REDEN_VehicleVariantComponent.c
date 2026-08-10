@@ -42,6 +42,9 @@ class REDEN_VehicleVariantComponent : ScriptComponent
 
 		if (!REDEN_VehicleVariantUtils.IsValidInventoryState(owner))
 			return;
+		
+		if (REDEN_VehicleVariantUtils.VehicleHasSupplies(owner))
+			return;
 
 		// Save transform
 		vector pos = owner.GetOrigin();
