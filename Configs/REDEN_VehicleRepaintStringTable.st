@@ -1,6 +1,10 @@
 StringTable {
  ItemClassName "DefaultStringTableItem"
  Items {
+  DefaultStringTableItem "{6A15068CF0D1AAAF}" {
+   Id "REDEN_ERR_VEHICLE_CONTAINS_SUPPLIES"
+   Target_en_us "Vehicle must not contain supplies."
+  }
   DefaultStringTableItem "{6A14C49B11487572}" {
    Id "REDEN_ERR_VEHICLE_NOT_EMPTY"
    Target_en_us "Vehicle inventory must be empty."
