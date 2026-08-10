@@ -1,0 +1,18 @@
+# Workbench generated database/cache
+resourceDatabase.rdb
+
+# Workbench/editor user state
+profile/
+
+# Publishing/build output
+publish/
+
+# Logs / temporary files
+*.log
+*.tmp
+
+# OS/editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
